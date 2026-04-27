@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Make a Website — 8th Grade Coding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0f1a;
+    --bg-2: #11172a;
+    --surface: #161d33;
+    --surface-2: #1d2541;
+    --border: #2a345a;
+    --border-soft: #1f2748;
+    --text: #d6deff;
+    --text-dim: #8a93c2;
+    --heading: #ffffff;
+    --green: #7ef0a3;
+    --green-dim: #4fc97e;
+    --pink: #ff7eb6;
+    --yellow: #ffd86b;
+    --blue: #7ec5ff;
+    --purple: #b48cff;
+    --code-bg: #0a0f1f;
+    --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(126,240,163,0.08), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(255,126,182,0.06), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(180,140,255,0.05), transparent 50%);
+  }
+  ::selection{background:var(--green);color:var(--bg)}
+
+  /* === LAYOUT === */
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0;position:relative}
+  section + section{border-top:1px solid var(--border-soft)}
+
+  /* === TYPOGRAPHY === */
+  h1,h2,h3,h4{font-family:'Bricolage Grotesque',serif;font-weight:800;color:var(--heading);line-height:1.1;letter-spacing:-0.02em}
+  h1{font-size:clamp(2.5rem,7vw,5.5rem)}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:1rem}
+  h3{font-size:1.6rem;margin:1.5rem 0 0.75rem;font-weight:600}
+  h4{font-size:1.15rem;margin:1.25rem 0 0.5rem;font-weight:600}
+  p{margin-bottom:1rem;font-size:1.05rem}
+  p + p{margin-top:0}
+  code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);padding:0.15em 0.45em;border-radius:4px;font-size:0.92em;color:var(--green);border:1px solid var(--border-soft)}
+  a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--pink)}
+  strong{color:var(--heading);font-weight:700}
+
+  /* === NAV === */
+  nav.topnav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(11,15,26,0.85);
+    border-bottom:1px solid var(--border-soft);
+    padding:14px 0;
+  }
+  nav.topnav .nav-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.topnav .brand{font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:700;font-size:0.95rem}
+  nav.topnav .brand span{color:var(--text-dim)}
+  nav.topnav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
+  nav.topnav a{color:var(--text-dim);text-decoration:none;font-size:0.9rem;font-weight:500}
+  nav.topnav a:hover{color:var(--green)}
+
+  /* === HERO === */
+  .hero{padding:100px 0 80px;position:relative;overflow:hidden}
+  .hero .tag{
+    display:inline-flex;gap:10px;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+    color:var(--green);letter-spacing:0.1em;text-transform:uppercase;
+    padding:6px 14px;border:1px solid var(--green);border-radius:99px;
+    margin-bottom:24px;
+  }
+  .hero .tag .dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1 .word{display:inline-block;animation:slideUp 0.6s ease-out backwards}
+  .hero h1 .word:nth-child(1){animation-delay:0.1s}
+  .hero h1 .word:nth-child(2){animation-delay:0.2s;color:var(--green)}
+  .hero h1 .word:nth-child(3){animation-delay:0.3s}
+  .hero h1 .word:nth-child(4){animation-delay:0.4s}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .hero .subtitle{font-size:1.25rem;color:var(--text-dim);max-width:620px;margin:24px 0 36px;animation:slideUp 0.6s ease-out 0.5s backwards}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:slideUp 0.6s ease-out 0.6s backwards}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 24px;border-radius:8px;
+    font-family:'Manrope',sans-serif;font-weight:600;font-size:1rem;
+    text-decoration:none;cursor:pointer;border:none;
+    transition:transform 0.15s,box-shadow 0.15s;
+  }
+  .btn-primary{background:var(--green);color:var(--bg)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px -5px rgba(126,240,163,0.5);color:var(--bg)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+
+  /* === BUILDING BLOCKS GRID === */
+  .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+  .block{
+    padding:28px 24px;border-radius:14px;
+    background:var(--surface);border:1px solid var(--border);
+    position:relative;overflow:hidden;
+    transition:transform 0.2s, border-color 0.2s;
+  }
+  .block:hover{transform:translateY(-4px)}
+  .block.html{border-color:rgba(255,126,182,0.4)}
+  .block.css{border-color:rgba(126,197,255,0.4)}
+  .block.js{border-color:rgba(255,216,107,0.4)}
+  .block .icon{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;margin-bottom:12px;display:inline-block}
+  .block.html .icon{color:var(--pink)}
+  .block.css .icon{color:var(--blue)}
+  .block.js .icon{color:var(--yellow)}
+  .block h3{margin:0 0 8px;font-size:1.4rem}
+  .block p{font-size:0.98rem;color:var(--text-dim);margin:0}
+
+  /* === LESSON HEADER === */
+  .lesson-num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--green);font-size:0.85rem;letter-spacing:0.15em;
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .lesson-num.pink{color:var(--pink)}
+  .lesson-num.blue{color:var(--blue)}
+  .lesson-num.yellow{color:var(--yellow)}
+  .lesson-num.purple{color:var(--purple)}
+
+  /* === CODE EDITOR === */
+  .editor{
+    margin:30px 0;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--code-bg);
+    box-shadow:var(--shadow);
+  }
+  .editor-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+    font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+    color:var(--text-dim);
+  }
+  .dots{display:flex;gap:6px;margin-right:8px}
+  .dots span{width:11px;height:11px;border-radius:50%}
+  .dots span:nth-child(1){background:#ff5f57}
+  .dots span:nth-child(2){background:#febc2e}
+  .dots span:nth-child(3){background:#28c840}
+  .editor-tabs{display:flex;gap:0;margin-left:auto}
+  .editor-tab{
+    background:transparent;border:none;color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    padding:6px 12px;cursor:pointer;border-radius:6px;
+  }
+  .editor-tab.active{background:var(--code-bg);color:var(--green)}
+  .editor-body{display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+  @media (max-width:720px){.editor-body{grid-template-columns:1fr}}
+  .code-area{position:relative;border-right:1px solid var(--border)}
+  @media (max-width:720px){.code-area{border-right:none;border-bottom:1px solid var(--border)}}
+  .code-area textarea{
+    width:100%;height:100%;min-height:280px;
+    background:var(--code-bg);color:var(--text);
+    font-family:'JetBrains Mono',monospace;font-size:0.88rem;
+    border:none;outline:none;resize:vertical;
+    padding:16px;line-height:1.55;
+    tab-size:2;
+  }
+  .code-area textarea:focus{background:#0d1426}
+  .code-area textarea[data-lang]{display:none}
+  .code-area textarea[data-lang].active{display:block}
+  .preview-area{background:#fff;position:relative}
+  .preview-area iframe{width:100%;height:100%;min-height:280px;border:none;display:block;background:#fff}
+  .preview-label{
+    position:absolute;top:8px;right:8px;
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+    background:rgba(0,0,0,0.6);color:#fff;
+    padding:3px 8px;border-radius:4px;
+    pointer-events:none;
+  }
+
+  /* === CALLOUTS === */
+  .callout{
+    margin:24px 0;padding:18px 22px;
+    border-radius:10px;
+    background:var(--surface);
+    border-left:3px solid var(--green);
+  }
+  .callout.try{border-left-color:var(--yellow);background:rgba(255,216,107,0.06)}
+  .callout.warn{border-left-color:var(--pink);background:rgba(255,126,182,0.06)}
+  .callout.tip{border-left-color:var(--blue);background:rgba(126,197,255,0.06)}
+  .callout strong:first-child{display:block;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase}
+  .callout.try strong:first-child{color:var(--yellow)}
+  .callout.warn strong:first-child{color:var(--pink)}
+  .callout.tip strong:first-child{color:var(--blue)}
+  .callout.green strong:first-child{color:var(--green)}
+
+  /* === TAG REFERENCE TABLE === */
+  .tag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+  .tag-card{
+    padding:14px 16px;border-radius:8px;
+    background:var(--surface);border:1px solid var(--border);
+  }
+  .tag-card code{display:inline-block;margin-bottom:6px;color:var(--pink)}
+  .tag-card .desc{font-size:0.9rem;color:var(--text-dim);margin:0}
+
+  /* === STEPS === */
+  .steps{list-style:none;counter-reset:step;margin:30px 0}
+  .steps > li{
+    counter-increment:step;
+    position:relative;
+    padding:24px 24px 24px 80px;
+    margin-bottom:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+  }
+  .steps > li::before{
+    content:counter(step);
+    position:absolute;left:20px;top:24px;
+    width:42px;height:42px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--green);color:var(--bg);
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:1.3rem;border-radius:10px;
+  }
+  .steps > li h3{margin-top:0;color:var(--heading)}
+  .steps > li p:last-child{margin-bottom:0}
+  .steps img.screenshot{
+    width:100%;max-width:560px;display:block;margin:14px 0;
+    border-radius:8px;border:1px solid var(--border);
+  }
+  .steps .step-visual{
+    margin:14px 0;padding:14px;
+    background:var(--code-bg);border-radius:8px;
+    border:1px solid var(--border);
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;
+    color:var(--text-dim);
+  }
+  .steps .step-visual .ui{
+    display:inline-block;padding:4px 10px;
+    background:var(--surface-2);color:var(--text);
+    border:1px solid var(--border);border-radius:5px;
+    margin:0 2px;
+  }
+  .steps .step-visual .ui.green{background:var(--green-dim);color:#fff;border-color:var(--green-dim)}
+
+  /* === CHEATSHEET === */
+  .cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+  .cheat-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:22px;
+  }
+  .cheat-card h4{
+    margin:0 0 12px;font-family:'JetBrains Mono',monospace;
+    font-size:0.95rem;color:var(--green);
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .cheat-card pre{
+    background:var(--code-bg);padding:12px;
+    border-radius:6px;overflow-x:auto;
+    font-family:'JetBrains Mono',monospace;font-size:0.82rem;
+    color:var(--text);line-height:1.6;
+    border:1px solid var(--border-soft);
+  }
+  .cheat-card pre code{background:none;padding:0;border:none;color:inherit}
+
+  /* === MINI CHALLENGE === */
+  .challenge{
+    margin:30px 0;padding:24px;
+    border-radius:12px;
+    background:linear-gradient(135deg, rgba(126,240,163,0.08), rgba(180,140,255,0.08));
+    border:1px solid var(--border);
+  }
+  .challenge h3{margin-top:0;color:var(--green)}
+  .challenge ul{margin:10px 0 0 22px}
+  .challenge ul li{margin:6px 0}
+
+  /* === FOOTER === */
+  footer{
+    padding:50px 0 40px;
+    border-top:1px solid var(--border);
+    text-align:center;color:var(--text-dim);
+    font-size:0.92rem;
+  }
+  footer .brand-foot{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--green);font-weight:700;margin-bottom:8px;
+  }
+
+  /* === DOWNLOAD CARD === */
+  .download-card{
+    margin:30px 0;padding:30px;
+    background:var(--surface);
+    border:1px dashed var(--green);
+    border-radius:14px;
+    text-align:center;
+  }
+  .download-card h3{margin-top:0;color:var(--green)}
+  .download-card .file-icon{font-family:'JetBrains Mono',monospace;font-size:2.5rem;color:var(--green);margin-bottom:8px}
+
+  /* === HEADING ACCENT === */
+  h2 .accent{color:var(--green)}
+  h2 .pink{color:var(--pink)}
+  h2 .blue{color:var(--blue)}
+  h2 .yellow{color:var(--yellow)}
+
+  /* === HR === */
+  hr.divider{
+    border:none;height:1px;
+    background:linear-gradient(90deg, transparent, var(--border), transparent);
+    margin:40px 0;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="container nav-inner">
+    <div class="brand">&lt;<span>website-class</span>/&gt;</div>
+    <ul>
+      <li><a href="#what">Intro</a></li>
+      <li><a href="#html">HTML</a></li>
+      <li><a href="#css">CSS</a></li>
+      <li><a href="#js">JavaScript</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#github">Publish</a></li>
+      <li><a href="#cheatsheet">Cheatsheet</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="tag"><span class="dot"></span>8th Grade Coding · Austin Peace Academy</div>
+    <h1>
+      <span class="word">Build</span>
+      <span class="word">a</span>
+      <span class="word">real</span>
+      <span class="word">website.</span>
+    </h1>
+    <p class="subtitle">By the end of this unit, you'll have a website that lives on the internet — your own URL, built from scratch with code you wrote yourself. No drag-and-drop. No templates. Real code.</p>
+    <div class="hero-actions">
+      <a href="#what" class="btn btn-primary">Start Lesson 1 →</a>
+      <a href="#project" class="btn btn-ghost">Jump to the Project</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WHAT IS A WEBSITE ============ -->
+<section id="what">
+  <div class="container">
+    <div class="lesson-num">// Lesson 0 — The Big Idea</div>
+    <h2>What even <span class="accent">is</span> a website?</h2>
+    <p>A website is just a folder of text files that a browser knows how to read. That's it. Open one in Chrome, Safari, or Firefox and it turns those text files into the page you see. The internet's biggest secret is that <strong>websites aren't magic</strong> — they're just three kinds of files working together.</p>
+
+    <div class="blocks">
+      <div class="block html">
+        <div class="icon">&lt;/&gt;</div>
+        <h3>HTML</h3>
+        <p>The <strong>skeleton</strong>. It's the structure — headings, paragraphs, images, buttons. Without HTML, there's nothing on the page.</p>
+      </div>
+      <div class="block css">
+        <div class="icon">{ }</div>
+        <h3>CSS</h3>
+        <p>The <strong>skin & clothes</strong>. Colors, fonts, sizes, layouts. CSS turns plain HTML into something that looks good.</p>
+      </div>
+      <div class="block js">
+        <div class="icon">( )</div>
+        <h3>JavaScript</h3>
+        <p>The <strong>brain</strong>. Makes things move and respond. Click a button, change the page, do math, play sounds.</p>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <strong>Mental Model</strong>
+      Think of a person. HTML is your bones. CSS is your hair, clothes, and how you look. JavaScript is what you actually <em>do</em> — wave, talk, jump. You need all three to feel alive.
+    </div>
+
+    <h3>How a browser opens a website</h3>
+    <p>When you type <code>google.com</code>, your browser asks a computer somewhere on the internet for files. That computer sends back HTML, CSS, and JS. Your browser reads them and draws the page on your screen — usually in less than a second.</p>
+    <p>The cool part: you can do this <strong>without the internet</strong>. If you create an <code>index.html</code> file on your computer and double-click it, your browser will open it. That's how we'll start.</p>
+  </div>
+</section>
+
+<!-- ============ LESSON 1: HTML ============ -->
+<section id="html">
+  <div class="container">
+    <div class="lesson-num pink">// Lesson 1 — HTML</div>
+    <h2>HTML: <span class="pink">the skeleton</span></h2>
+    <p>HTML stands for <strong>HyperText Markup Language</strong>. You write it using <strong>tags</strong> wrapped in angle brackets, like <code>&lt;h1&gt;</code> for a big heading or <code>&lt;p&gt;</code> for a paragraph. Most tags come in pairs: an opening tag and a closing tag with a slash.</p>
+
+    <h3>Anatomy of a tag</h3>
+    <p>Look at this: <code>&lt;p&gt;Hello!&lt;/p&gt;</code></p>
+    <ul style="margin:8px 0 16px 22px">
+      <li><code>&lt;p&gt;</code> — opening tag, says "start a paragraph here"</li>
+      <li><code>Hello!</code> — the content inside</li>
+      <li><code>&lt;/p&gt;</code> — closing tag with the slash, says "stop the paragraph"</li>
+    </ul>
+
+    <h3>The minimum HTML page</h3>
+    <p>Every webpage starts the same way. Don't worry about memorizing it — you'll copy this template constantly.</p>
+
+    <!-- EDITOR 1 -->
+    <div class="editor" data-editor="1">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>basic.html</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, Austin!&lt;/h1&gt;
+  &lt;p&gt;This is my first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout try">
+      <strong>Try it!</strong>
+      Click in the code on the left and change "Hello, Austin!" to your own name. Watch the preview update on the right as you type. <strong>This is real code running.</strong>
+    </div>
+
+    <h3>The tags you'll use the most</h3>
+    <div class="tag-grid">
+      <div class="tag-card"><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code><p class="desc">Headings, biggest to smallest. Use one <code>&lt;h1&gt;</code> per page.</p></div>
+      <div class="tag-card"><code>&lt;p&gt;</code><p class="desc">A paragraph of text.</p></div>
+      <div class="tag-card"><code>&lt;a href="..."&gt;</code><p class="desc">A link to another page or website.</p></div>
+      <div class="tag-card"><code>&lt;img src="..." alt="..."&gt;</code><p class="desc">An image. The <code>alt</code> describes it.</p></div>
+      <div class="tag-card"><code>&lt;ul&gt; &lt;li&gt;</code><p class="desc">An unordered (bulleted) list and its items.</p></div>
+      <div class="tag-card"><code>&lt;ol&gt; &lt;li&gt;</code><p class="desc">An ordered (numbered) list and its items.</p></div>
+      <div class="tag-card"><code>&lt;div&gt;</code><p class="desc">A box that groups other things together.</p></div>
+      <div class="tag-card"><code>&lt;span&gt;</code><p class="desc">A small chunk of text inside a paragraph.</p></div>
+      <div class="tag-card"><code>&lt;button&gt;</code><p class="desc">A clickable button.</p></div>
+      <div class="tag-card"><code>&lt;br&gt;</code><p class="desc">A line break. No closing tag needed.</p></div>
+    </div>
+
+    <h3>Putting it together</h3>
+    <p>Here's a richer page using more tags. Edit it and try adding a list of your favorite things, or a link to a website.</p>
+
+    <!-- EDITOR 2 -->
+    <div class="editor" data-editor="2">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>about.html</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;h1&gt;About Me&lt;/h1&gt;
+&lt;p&gt;My name is &lt;strong&gt;Sam&lt;/strong&gt; and I live in Austin, Texas.&lt;/p&gt;
+
+&lt;h2&gt;Things I love&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Tacos from Torchy's&lt;/li&gt;
+  &lt;li&gt;The Spurs&lt;/li&gt;
+  &lt;li&gt;Building stuff&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;My favorite link&lt;/h2&gt;
+&lt;p&gt;Check out &lt;a href="https://nasa.gov"&gt;NASA&lt;/a&gt;.&lt;/p&gt;</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Common mistake</strong>
+      Forgetting the slash in the closing tag. <code>&lt;p&gt;hello&lt;p&gt;</code> is wrong — it should be <code>&lt;p&gt;hello&lt;/p&gt;</code>. The browser is forgiving but your page will start looking weird if you skip closing tags.
+    </div>
+
+    <div class="challenge">
+      <h3>🎯 Mini-Challenge: Personal Bio</h3>
+      <p>Using just HTML, build a page about yourself with all of the following:</p>
+      <ul>
+        <li>One <code>&lt;h1&gt;</code> with your name</li>
+        <li>A paragraph saying where you're from</li>
+        <li>A list (<code>&lt;ul&gt;</code>) with at least 3 favorite things</li>
+        <li>A link to a website you actually use</li>
+        <li>An <code>&lt;h2&gt;</code> for each new section</li>
+      </ul>
+      <p style="margin-top:12px;margin-bottom:0">Use the editor above as your sandbox. When it looks right, you're ready for CSS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 2: CSS ============ -->
+<section id="css">
+  <div class="container">
+    <div class="lesson-num blue">// Lesson 2 — CSS</div>
+    <h2>CSS: <span class="blue">make it look good</span></h2>
+    <p>HTML alone looks like a printed worksheet — black text on white, Times New Roman everywhere. CSS (Cascading Style Sheets) is how you change all of that. Colors, fonts, spacing, layouts, animations. Anything visual.</p>
+
+    <h3>How CSS works</h3>
+    <p>CSS picks an element with a <strong>selector</strong> (like <code>h1</code> or <code>p</code>), then sets one or more <strong>properties</strong> in curly braces:</p>
+
+    <div class="callout">
+      <strong>Pattern</strong>
+      <code style="display:block;margin-top:6px;padding:10px;background:var(--code-bg);color:var(--text);border-radius:6px">selector { property: value; property: value; }</code>
+    </div>
+
+    <p>For example: <code>h1 { color: red; }</code> means "find every <code>&lt;h1&gt;</code> on the page and make it red."</p>
+
+    <h3>Where do you write CSS?</h3>
+    <p>You can write CSS inside a <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code> of your HTML file. (Pros use a separate <code>.css</code> file, but inside the same file works fine to start.)</p>
+
+    <!-- EDITOR 3: HTML + CSS -->
+    <div class="editor" data-editor="3">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>styled.html</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+          <button class="editor-tab" data-tab="css">CSS</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;h1&gt;My Name in Style&lt;/h1&gt;
+&lt;p&gt;Look at me, I have colors now!&lt;/p&gt;
+&lt;p class="cool"&gt;This paragraph is special.&lt;/p&gt;
+&lt;button&gt;Click me&lt;/button&gt;</textarea>
+<textarea data-lang="css" spellcheck="false">body {
+  background: #1a1a2e;
+  color: white;
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  color: #ff6ec7;
+  font-size: 48px;
+}
+
+.cool {
+  color: #7ef0a3;
+  font-style: italic;
+}
+
+button {
+  background: #ffd86b;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <strong>Notice</strong>
+      Click the <strong>CSS</strong> tab in the editor above to see the styles. The HTML has <code>class="cool"</code> on one paragraph, and in the CSS we wrote <code>.cool</code> (a dot for class) to style only that one. That's how you target specific elements.
+    </div>
+
+    <h3>Selectors: how to pick what to style</h3>
+    <div class="tag-grid">
+      <div class="tag-card"><code>h1</code><p class="desc">Every <code>&lt;h1&gt;</code> on the page.</p></div>
+      <div class="tag-card"><code>p</code><p class="desc">Every paragraph.</p></div>
+      <div class="tag-card"><code>.cool</code><p class="desc">Anything with <code>class="cool"</code>. Use a <strong>dot</strong>.</p></div>
+      <div class="tag-card"><code>#header</code><p class="desc">The element with <code>id="header"</code>. Use a <strong>hash</strong>.</p></div>
+      <div class="tag-card"><code>body</code><p class="desc">The whole page.</p></div>
+      <div class="tag-card"><code>button:hover</code><p class="desc">A button when the mouse is over it.</p></div>
+    </div>
+
+    <h3>Properties you'll use constantly</h3>
+    <div class="tag-grid">
+      <div class="tag-card"><code>color</code><p class="desc">Color of the text itself.</p></div>
+      <div class="tag-card"><code>background</code><p class="desc">Background color or image.</p></div>
+      <div class="tag-card"><code>font-family</code><p class="desc">Which font to use.</p></div>
+      <div class="tag-card"><code>font-size</code><p class="desc">How big the text is. Try <code>24px</code>.</p></div>
+      <div class="tag-card"><code>padding</code><p class="desc">Space inside an element.</p></div>
+      <div class="tag-card"><code>margin</code><p class="desc">Space outside an element.</p></div>
+      <div class="tag-card"><code>border</code><p class="desc">A line around an element. <code>2px solid red</code>.</p></div>
+      <div class="tag-card"><code>border-radius</code><p class="desc">Round the corners. <code>10px</code> = soft, <code>50%</code> = circle.</p></div>
+      <div class="tag-card"><code>text-align</code><p class="desc"><code>left</code>, <code>center</code>, or <code>right</code>.</p></div>
+      <div class="tag-card"><code>width</code> / <code>height</code><p class="desc">Size of an element.</p></div>
+    </div>
+
+    <h3>Colors</h3>
+    <p>Three ways to write a color:</p>
+    <ul style="margin:8px 0 16px 22px">
+      <li><strong>Names:</strong> <code>red</code>, <code>blue</code>, <code>tomato</code>, <code>rebeccapurple</code></li>
+      <li><strong>Hex codes:</strong> <code>#ff6ec7</code> (six characters after a hash — pros use these)</li>
+      <li><strong>RGB:</strong> <code>rgb(255, 110, 199)</code> — three numbers from 0 to 255</li>
+    </ul>
+    <p>Hex codes look scary but you don't memorize them. Use a color picker like <a href="https://coolors.co" target="_blank">coolors.co</a> or just Google "color picker."</p>
+
+    <div class="challenge">
+      <h3>🎯 Mini-Challenge: Style Your Bio</h3>
+      <p>Take the bio you wrote in the HTML lesson and add CSS. Try to:</p>
+      <ul>
+        <li>Pick a background color you actually like for the body</li>
+        <li>Change the heading color to something different from the paragraphs</li>
+        <li>Add at least <code>20px</code> of <code>padding</code> to the body so text isn't smushed against the edge</li>
+        <li>Make your link a different color than the regular text</li>
+        <li>Pick a fun <code>font-family</code> (try <code>Georgia</code>, <code>Courier New</code>, or <code>Comic Sans MS</code>)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 3: JS ============ -->
+<section id="js">
+  <div class="container">
+    <div class="lesson-num yellow">// Lesson 3 — JavaScript</div>
+    <h2>JavaScript: <span class="yellow">make it do stuff</span></h2>
+    <p>HTML and CSS make a page look right but the page is frozen — nothing happens when you click anything. JavaScript is the language that brings a page to life. Click a button, change the text, do math, save data, play sounds. Almost every website you use runs on tons of JavaScript.</p>
+
+    <h3>Where do you write JavaScript?</h3>
+    <p>Inside a <code>&lt;script&gt;</code> tag in your HTML. Usually right before the closing <code>&lt;/body&gt;</code> tag.</p>
+
+    <h3>The "Hello, World" of buttons</h3>
+    <p>Here's the simplest interactive page possible — click the button and the message changes.</p>
+
+    <!-- EDITOR 4: HTML + JS -->
+    <div class="editor" data-editor="4">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>click.html</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+          <button class="editor-tab" data-tab="js">JS</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;h1 id="message"&gt;Click the button!&lt;/h1&gt;
+&lt;button id="myBtn"&gt;Click me&lt;/button&gt;
+
+&lt;style&gt;
+  body { font-family: sans-serif; padding: 30px; text-align: center; }
+  button { font-size: 18px; padding: 10px 20px; cursor: pointer; }
+&lt;/style&gt;</textarea>
+<textarea data-lang="js" spellcheck="false">// Find the button by its id
+const btn = document.getElementById("myBtn");
+
+// Find the message heading
+const message = document.getElementById("message");
+
+// When the button is clicked, change the message
+btn.addEventListener("click", function() {
+  message.textContent = "You clicked it! 🎉";
+});</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <strong>What's happening here</strong>
+      We gave the heading and button <code>id</code>s in the HTML. Then in JavaScript, we used <code>document.getElementById</code> to grab them. Then <code>addEventListener("click", ...)</code> says "when this is clicked, run this code."
+    </div>
+
+    <h3>The 4 things to learn first</h3>
+
+    <h4>1. Variables — boxes that hold stuff</h4>
+    <p>A variable stores something so you can use it later. Use <code>let</code> when the value can change, <code>const</code> when it can't.</p>
+    <pre style="background:var(--code-bg);padding:14px;border-radius:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.88rem;border:1px solid var(--border-soft);overflow-x:auto"><code>let score = 0;
+const name = "Sam";
+let isRaining = true;</code></pre>
+
+    <h4>2. Functions — reusable instructions</h4>
+    <p>A function is a chunk of code with a name. You call it whenever you need it.</p>
+    <pre style="background:var(--code-bg);padding:14px;border-radius:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.88rem;border:1px solid var(--border-soft);overflow-x:auto"><code>function greet(person) {
+  return "Hello, " + person + "!";
+}
+
+greet("Austin");  // returns "Hello, Austin!"</code></pre>
+
+    <h4>3. Selecting elements — grab stuff from the page</h4>
+    <p>You point JavaScript at HTML elements so you can change them.</p>
+    <pre style="background:var(--code-bg);padding:14px;border-radius:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.88rem;border:1px solid var(--border-soft);overflow-x:auto"><code>const title = document.getElementById("message");
+title.textContent = "New text!";
+title.style.color = "red";</code></pre>
+
+    <h4>4. Events — react when something happens</h4>
+    <p>Click, type, hover, scroll — JavaScript can listen for it all.</p>
+    <pre style="background:var(--code-bg);padding:14px;border-radius:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.88rem;border:1px solid var(--border-soft);overflow-x:auto"><code>button.addEventListener("click", function() {
+  alert("Hi!");
+});</code></pre>
+
+    <h3>A real example: a counter</h3>
+    <p>This is one of the most useful patterns in coding — a number that goes up when you click. Edit it, break it, fix it.</p>
+
+    <!-- EDITOR 5: Counter -->
+    <div class="editor" data-editor="5">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>counter.html</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+          <button class="editor-tab" data-tab="css">CSS</button>
+          <button class="editor-tab" data-tab="js">JS</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;h1&gt;Count: &lt;span id="count"&gt;0&lt;/span&gt;&lt;/h1&gt;
+&lt;button id="up"&gt;+ Add 1&lt;/button&gt;
+&lt;button id="down"&gt;- Subtract 1&lt;/button&gt;
+&lt;button id="reset"&gt;Reset&lt;/button&gt;</textarea>
+<textarea data-lang="css" spellcheck="false">body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: #1a1a2e;
+  color: white;
+}
+button {
+  font-size: 16px;
+  padding: 10px 18px;
+  margin: 6px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #7ef0a3;
+}
+button:hover { background: #ffd86b; }</textarea>
+<textarea data-lang="js" spellcheck="false">let count = 0;
+const display = document.getElementById("count");
+
+document.getElementById("up").addEventListener("click", () =&gt; {
+  count = count + 1;
+  display.textContent = count;
+});
+
+document.getElementById("down").addEventListener("click", () =&gt; {
+  count = count - 1;
+  display.textContent = count;
+});
+
+document.getElementById("reset").addEventListener("click", () =&gt; {
+  count = 0;
+  display.textContent = count;
+});</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>If something breaks</strong>
+      Open the browser's <strong>Developer Console</strong> (right-click the page → Inspect → Console tab). Errors show up there in red, usually with the line number. The error messages look scary but they're how you find bugs.
+    </div>
+
+    <div class="challenge">
+      <h3>🎯 Mini-Challenge: Color Switcher</h3>
+      <p>Build a page with three buttons: <strong>Red</strong>, <strong>Blue</strong>, <strong>Green</strong>. When you click each one, the page background changes to that color.</p>
+      <p style="margin-top:8px;margin-bottom:0"><strong>Hint:</strong> use <code>document.body.style.background = "red";</code> inside a click handler.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINI PROJECT ============ -->
+<section id="project">
+  <div class="container">
+    <div class="lesson-num purple">// Project — Build it for real</div>
+    <h2>Build your <span class="accent">About Me</span> mini-site</h2>
+    <p>You've learned the three languages. Now you're going to put them together into a real, complete website. By the end, you'll have a folder on your computer that you can either double-click to open OR put on the internet (next section).</p>
+
+    <h3>Your project: a personal "About Me" site</h3>
+    <p>One page that tells the world who you are. It needs to have:</p>
+    <ul style="margin:8px 0 20px 22px">
+      <li>Your name as a big heading</li>
+      <li>A short bio paragraph</li>
+      <li>A picture (a real photo, an avatar, an emoji — anything)</li>
+      <li>A list of at least 5 things you like</li>
+      <li>At least 3 sections with their own headings</li>
+      <li>Custom colors and fonts (no plain white background)</li>
+      <li>At least <strong>one</strong> interactive thing — a button that does something, a counter, a color switcher, anything</li>
+    </ul>
+
+    <h3>How to set it up on your computer</h3>
+    <ol class="steps">
+      <li>
+        <h3>Make a folder for your project</h3>
+        <p>On your desktop, create a new folder named <code>my-site</code>. Lowercase, no spaces. <strong>This is important</strong> — file names with spaces or capitals cause weird bugs later.</p>
+      </li>
+      <li>
+        <h3>Create your <code>index.html</code> file</h3>
+        <p>Open VS Code (or any text editor). Create a new file inside <code>my-site</code> called <code>index.html</code>. The name <code>index.html</code> is special — it's the default page browsers look for.</p>
+      </li>
+      <li>
+        <h3>Paste in the starter template</h3>
+        <p>Use the template below. Save the file.</p>
+      </li>
+      <li>
+        <h3>Open it in your browser</h3>
+        <p>Double-click <code>index.html</code> in the folder. Chrome (or whatever browser) opens it. <strong>That's your website.</strong> It just lives on your computer for now.</p>
+      </li>
+      <li>
+        <h3>Edit and refresh</h3>
+        <p>Change something in VS Code, save the file, then refresh the browser tab. Your changes appear instantly. This is the loop you'll be in for hours: edit, save, refresh.</p>
+      </li>
+    </ol>
+
+    <div class="download-card">
+      <div class="file-icon">{ }</div>
+      <h3>Starter Template: about-me-template.html</h3>
+      <p>I've made you a complete starter file with sample content, styling, and one interactive button already set up. Download it, rename it to <code>index.html</code>, and start editing.</p>
+      <p style="margin-top:14px;margin-bottom:0"><a href="about-me-template.html" download class="btn btn-primary" style="text-decoration:none">⬇ Download starter template</a></p>
+    </div>
+
+    <h3>The full starter — also viewable here</h3>
+    <p>Edit it live below. Once it looks how you want, copy the HTML tab into your <code>index.html</code> file.</p>
+
+    <!-- BIG PROJECT EDITOR -->
+    <div class="editor" data-editor="6">
+      <div class="editor-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>about-me.html · your starter project</span>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-tab="html">HTML</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="code-area">
+<textarea data-lang="html" class="active" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;About Me — Sam&lt;/title&gt;
+&lt;style&gt;
+  body {
+    font-family: Georgia, serif;
+    background: #fef6e4;
+    color: #001858;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    line-height: 1.6;
+  }
+  h1 { font-size: 48px; color: #f582ae; margin-bottom: 0; }
+  h2 { color: #8bd3dd; border-bottom: 2px solid #8bd3dd; padding-bottom: 4px; }
+  .avatar {
+    font-size: 80px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  ul { padding-left: 22px; }
+  button {
+    background: #f582ae;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover { background: #001858; }
+  #fact { font-style: italic; margin-top: 14px; min-height: 24px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="avatar"&gt;🦊&lt;/div&gt;
+
+&lt;h1&gt;Hi, I'm Sam!&lt;/h1&gt;
+&lt;p&gt;I'm an 8th grader at Austin Peace Academy. I made this site myself with HTML, CSS, and JavaScript.&lt;/p&gt;
+
+&lt;h2&gt;About me&lt;/h2&gt;
+&lt;p&gt;I live in Austin, Texas. My favorite class is coding (obviously). On weekends I go hiking at the greenbelt.&lt;/p&gt;
+
+&lt;h2&gt;Things I like&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Foxes&lt;/li&gt;
+  &lt;li&gt;Tacos from Tacodeli&lt;/li&gt;
+  &lt;li&gt;The color teal&lt;/li&gt;
+  &lt;li&gt;Building Lego sets&lt;/li&gt;
+  &lt;li&gt;Mario Kart&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Random fact about me&lt;/h2&gt;
+&lt;button id="factBtn"&gt;Show me a fact&lt;/button&gt;
+&lt;p id="fact"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const facts = [
+    "I can solve a Rubik's cube in under 2 minutes.",
+    "I've been to 12 states.",
+    "My favorite number is 7.",
+    "I have a dog named Biscuit.",
+    "I beat Elden Ring without dying once. (lying)"
+  ];
+
+  document.getElementById("factBtn").addEventListener("click", function() {
+    const random = facts[Math.floor(Math.random() * facts.length)];
+    document.getElementById("fact").textContent = random;
+  });
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+        <div class="preview-area">
+          <iframe class="preview-frame" sandbox="allow-scripts"></iframe>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <strong>Make it yours</strong>
+      Replace <em>everything</em> with your own content. Don't keep "Sam" or the fox. Change colors. Change the fonts. Add more sections. The starter is a starting point, not a final destination — your finished site should look <strong>nothing</strong> like the starter.
+    </div>
+  </div>
+</section>
+
+<!-- ============ GITHUB PAGES ============ -->
+<section id="github">
+  <div class="container">
+    <div class="lesson-num">// Going Live — GitHub Pages</div>
+    <h2>Put your site on the <span class="accent">internet</span></h2>
+    <p>Right now your site only exists on your computer. To share it with friends or family, it needs a public URL. <strong>GitHub Pages</strong> is a free service from GitHub that hosts websites — it's what professional developers use, and it's what we'll use too. Your site will get a real address like <code>your-username.github.io/my-site</code>.</p>
+
+    <div class="callout warn">
+      <strong>Heads up</strong>
+      You need to be at least 13 to make a GitHub account (per their terms). If you're not, ask a parent or your teacher about using a shared class account or another free option like Netlify Drop.
+    </div>
+
+    <h3>Part 1: Make a GitHub account</h3>
+    <ol class="steps">
+      <li>
+        <h3>Go to github.com</h3>
+        <p>Open your browser and type <code>github.com</code>. Click the <strong>Sign up</strong> button in the top right corner.</p>
+      </li>
+      <li>
+        <h3>Enter your email and pick a password</h3>
+        <p>Use a real email address — GitHub will send you a verification code. Pick a password you'll actually remember.</p>
+        <div class="step-visual">
+          You'll see fields for: <span class="ui">Email address</span> → <span class="ui">Password</span> → <span class="ui">Username</span> → <span class="ui green">Continue</span>
+        </div>
+      </li>
+      <li>
+        <h3>Pick a username carefully</h3>
+        <p>Your username becomes part of your website URL forever. Pick something you're okay with showing your future boss. <strong>Good:</strong> <code>omar-coding</code>, <code>samg-tx</code>. <strong>Bad:</strong> <code>xx_d4rkN1nja420_xx</code>.</p>
+        <div class="callout tip" style="margin:10px 0 0">
+          <strong>Tip</strong>
+          Some good usernames are taken. Adding your initial or city often works: <code>sam-austin</code>, <code>j-perez-dev</code>.
+        </div>
+      </li>
+      <li>
+        <h3>Verify your email</h3>
+        <p>GitHub sends a code to your email. Open the email, copy the code, paste it into GitHub. You're in.</p>
+      </li>
+      <li>
+        <h3>Pick the Free plan</h3>
+        <p>GitHub will ask about your plan. Pick <strong>Free</strong> — it has everything you need. You don't need GitHub Pro for this.</p>
+      </li>
+    </ol>
+
+    <h3>Part 2: Upload your website</h3>
+    <p>There are two ways: the <strong>easy way</strong> (drag and drop in the browser) and the <strong>pro way</strong> (using Git from the command line). We'll use the easy way.</p>
+
+    <ol class="steps">
+      <li>
+        <h3>Create a new repository</h3>
+        <p>A repository (or "repo") is just a folder on GitHub. After signing in, click the green <strong>New</strong> button on the left, or go to <code>github.com/new</code>.</p>
+        <div class="step-visual">
+          Top left → <span class="ui green">+ New</span> button → opens a form to create a repository
+        </div>
+      </li>
+      <li>
+        <h3>Name your repo</h3>
+        <p>Name it something simple, like <code>my-site</code> or <code>about-me</code>. <strong>Set it to Public</strong> (Pages doesn't work on Private repos for free accounts). <strong>Don't</strong> check "Add a README file" — leave the repo empty.</p>
+        <div class="step-visual">
+          Repository name: <span class="ui">my-site</span> · Visibility: <span class="ui green">● Public</span> · Initialize: leave everything <strong>unchecked</strong>
+        </div>
+        <p>Click the green <strong>Create repository</strong> button at the bottom.</p>
+      </li>
+      <li>
+        <h3>Find the upload link</h3>
+        <p>You'll land on the empty repo page. Look for a line of small text that says <em>"uploading an existing file"</em> — it's a blue link in the middle of the page. Click it.</p>
+      </li>
+      <li>
+        <h3>Drag your files in</h3>
+        <p>Open the folder where your <code>index.html</code> lives. Drag <code>index.html</code> (and any image files you used) into the GitHub upload area. Wait for the upload to finish.</p>
+        <div class="callout warn" style="margin:10px 0 0">
+          <strong>Critical</strong>
+          The file <strong>must</strong> be named exactly <code>index.html</code> — all lowercase. <code>Index.html</code> or <code>INDEX.html</code> won't work.
+        </div>
+      </li>
+      <li>
+        <h3>Commit the files</h3>
+        <p>Scroll down. There's a box labeled "Commit changes." Click the green <strong>Commit changes</strong> button to save the upload to your repo. (A "commit" is GitHub's word for "save".)</p>
+      </li>
+    </ol>
+
+    <h3>Part 3: Turn on GitHub Pages</h3>
+    <ol class="steps">
+      <li>
+        <h3>Open Settings</h3>
+        <p>From your repo's page, click the <strong>Settings</strong> tab in the navigation bar at the top of the repo (it's the last one on the right).</p>
+        <div class="step-visual">
+          Repo top nav: <span class="ui">Code</span> · <span class="ui">Issues</span> · <span class="ui">Pull requests</span> · ... · <span class="ui green">Settings</span>
+        </div>
+      </li>
+      <li>
+        <h3>Find Pages in the sidebar</h3>
+        <p>On the Settings page, look at the left sidebar. Scroll down and click <strong>Pages</strong>.</p>
+      </li>
+      <li>
+        <h3>Set the branch</h3>
+        <p>Under <strong>Build and deployment</strong>, find the "Branch" dropdown. It probably says "None." Change it to <strong>main</strong>. Leave the folder as <code>/ (root)</code>. Click <strong>Save</strong>.</p>
+        <div class="step-visual">
+          Source: <span class="ui">Deploy from a branch</span> · Branch: <span class="ui green">main</span> / <span class="ui">/ (root)</span> → <span class="ui green">Save</span>
+        </div>
+      </li>
+      <li>
+        <h3>Wait a minute</h3>
+        <p>GitHub now builds your site. Refresh the Pages settings page after about 60 seconds. You should see a green box at the top:</p>
+        <div class="step-visual" style="color:var(--green)">
+          ✓ Your site is live at <code>https://your-username.github.io/my-site/</code>
+        </div>
+        <p>Click the link. <strong>That's your live website.</strong> Send the URL to anyone — they can open it from any computer or phone, anywhere in the world.</p>
+      </li>
+    </ol>
+
+    <h3>Updating your site later</h3>
+    <p>To make changes after publishing:</p>
+    <ol style="margin:8px 0 16px 22px">
+      <li>Edit your <code>index.html</code> on your computer in VS Code. Save it.</li>
+      <li>Go back to your repo on github.com.</li>
+      <li>Click the file <code>index.html</code>, then click the pencil icon (Edit) — or upload the new version using <strong>Add file → Upload files</strong>.</li>
+      <li>Commit the changes.</li>
+      <li>Wait ~30 seconds. Refresh your live site. Done.</li>
+    </ol>
+
+    <div class="callout green">
+      <strong>You did it</strong>
+      You now have a real website with a real URL on the real internet. This is the same setup professional developers use — GitHub hosts websites for huge companies too. The only difference is what you put in your <code>index.html</code>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHEATSHEET ============ -->
+<section id="cheatsheet">
+  <div class="container">
+    <div class="lesson-num">// Quick reference</div>
+    <h2>The <span class="accent">cheat sheet</span></h2>
+    <p>Bookmark this section. When you're building your project and forget something, this is where to look.</p>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4>HTML page skeleton</h4>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- your stuff here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>HTML common tags</h4>
+<pre><code>&lt;h1&gt;Big heading&lt;/h1&gt;
+&lt;p&gt;Paragraph&lt;/p&gt;
+&lt;a href="url"&gt;Link&lt;/a&gt;
+&lt;img src="cat.jpg" alt="cat"&gt;
+&lt;ul&gt;
+  &lt;li&gt;item&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button&gt;Click&lt;/button&gt;
+&lt;div class="box"&gt;...&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>CSS in your HTML</h4>
+<pre><code>&lt;style&gt;
+  body {
+    background: #1a1a2e;
+    color: white;
+    font-family: sans-serif;
+    padding: 20px;
+  }
+  h1 { color: tomato; }
+  .cool { font-size: 24px; }
+&lt;/style&gt;</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>CSS common properties</h4>
+<pre><code>color: red;
+background: #1a1a2e;
+font-family: Georgia, serif;
+font-size: 24px;
+padding: 20px;
+margin: 10px;
+border: 2px solid blue;
+border-radius: 8px;
+text-align: center;
+width: 300px;</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>JavaScript: the essentials</h4>
+<pre><code>// variables
+let count = 0;
+const name = "Sam";
+
+// grab an element
+const btn = document.getElementById("myBtn");
+
+// listen for a click
+btn.addEventListener("click", () =&gt; {
+  alert("Clicked!");
+});
+
+// change content
+btn.textContent = "New text";
+btn.style.color = "red";</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>Color values</h4>
+<pre><code>/* by name */
+color: tomato;
+color: rebeccapurple;
+
+/* hex codes */
+color: #ff6ec7;
+color: #1a1a2e;
+
+/* rgb */
+color: rgb(255, 110, 199);
+
+/* with transparency */
+background: rgba(0, 0, 0, 0.5);</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>Center something</h4>
+<pre><code>/* center text */
+.thing { text-align: center; }
+
+/* center a box */
+.box {
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* center anything (modern) */
+.parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>Random number / pick</h4>
+<pre><code>// random number 0-9
+let n = Math.floor(Math.random() * 10);
+
+// pick from a list
+const foods = ["taco", "pizza", "sushi"];
+const pick = foods[
+  Math.floor(Math.random() * foods.length)
+];</code></pre>
+      </div>
+
+      <div class="cheat-card">
+        <h4>If / else</h4>
+<pre><code>if (count &gt; 10) {
+  message.textContent = "Big number!";
+} else if (count === 0) {
+  message.textContent = "Zero.";
+} else {
+  message.textContent = "Keep going.";
+}</code></pre>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h3>Free places to learn more</h3>
+    <ul style="margin:8px 0 16px 22px">
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank">MDN Web Docs — Learn Web Development</a> (the bible — every web dev uses this)</li>
+      <li><a href="https://www.freecodecamp.org/learn/responsive-web-design/" target="_blank">freeCodeCamp — Responsive Web Design</a> (free, certificate at the end)</li>
+      <li><a href="https://css-tricks.com/snippets/" target="_blank">CSS-Tricks Snippets</a> (when you forget how to do something specific)</li>
+      <li><a href="https://coolors.co" target="_blank">Coolors</a> (find good color combinations)</li>
+      <li><a href="https://fonts.google.com" target="_blank">Google Fonts</a> (free fonts you can use on your site)</li>
+    </ul>
+
+    <h3>Free online tools to try things quickly</h3>
+    <ul style="margin:8px 0 0 22px">
+      <li><a href="https://codepen.io" target="_blank">CodePen</a> — write HTML/CSS/JS in your browser, share with one click</li>
+      <li><a href="https://jsfiddle.net" target="_blank">JSFiddle</a> — same idea, very minimal</li>
+      <li><a href="https://stackblitz.com" target="_blank">StackBlitz</a> — full coding environment in the browser</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand-foot">&lt;website-class /&gt;</div>
+    <p>Built for 8th grade coding · Austin Peace Academy</p>
+    <p style="margin-top:6px;font-size:0.8rem">Edit me. Break me. Make me your own.</p>
+  </div>
+</footer>
+
+<script>
+/* === EDITOR LOGIC === */
+(function() {
+  const editors = document.querySelectorAll('.editor');
+
+  editors.forEach(editor => {
+    const tabs = editor.querySelectorAll('.editor-tab');
+    const textareas = editor.querySelectorAll('textarea[data-lang]');
+    const iframe = editor.querySelector('.preview-frame');
+
+    // Tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const lang = tab.dataset.tab;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        textareas.forEach(ta => ta.classList.toggle('active', ta.dataset.lang === lang));
+      });
+    });
+
+    // Build the iframe HTML based on which textareas exist
+    function buildHTML() {
+      let html = '';
+      let css = '';
+      let js = '';
+
+      textareas.forEach(ta => {
+        if (ta.dataset.lang === 'html') html = ta.value;
+        if (ta.dataset.lang === 'css') css = ta.value;
+        if (ta.dataset.lang === 'js') js = ta.value;
+      });
+
+      // If the HTML already contains <html> tags, just use it directly
+      // Otherwise wrap it
+      const hasFullDoc = /<!DOCTYPE|<html/i.test(html);
+      let doc;
+      if (hasFullDoc) {
+        doc = html;
+        if (css) {
+          doc = doc.replace(/<\/head>/i, `<style>${css}</style></head>`);
+        }
+        if (js) {
+          doc = doc.replace(/<\/body>/i, `<script>${js}<\/script></body>`);
+        }
+      } else {
+        doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+      }
+      return doc;
+    }
+
+    function updatePreview() {
+      iframe.srcdoc = buildHTML();
+    }
+
+    // Debounced updates as user types
+    let timeout;
+    textareas.forEach(ta => {
+      ta.addEventListener('input', () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(updatePreview, 300);
+      });
+
+      // Tab key inserts spaces instead of moving focus
+      ta.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = ta.selectionStart;
+          const end = ta.selectionEnd;
+          ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+          ta.selectionStart = ta.selectionEnd = start + 2;
+        }
+      });
+    });
+
+    // Initial render
+    updatePreview();
+  });
+})();
+</script>
+
+</body>
+</html>
